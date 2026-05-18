@@ -158,6 +158,6 @@ if (( $# == 3 )); then
         DAY=$((DAY + days_in_month[i]))
     done
 
-    echo "got 2 argument. set time to $HOURS:$MINUTES and date to $DATE, day of the year: $DAY"
+    echo "got 3 argument. set time to $HOURS:$MINUTES and date to $DATE, day of the year: $DAY"
 fi
 
