@@ -86,7 +86,7 @@ function validate_day {
 function validate_month {
     local MONTH=$(echo "$1" | cut -d'-' -f2)
 
-    if [[ ! "$MONTH" =~ ^[0-9]{,2}$ ]]; then
+    if [[ ! "$MONTH" =~ ^[0-9]{1,2}$ ]]; then
         echo "failed to parse month, expected integer in range [1,12], got '$MONTH' from date value '$1'" >&2
         return 1
     fi
@@ -127,17 +127,17 @@ if (( $# == 3 )); then
 
     DATE=$3
 
-    if [[ $DATE =~ ^[0-9]{,2}-[0-9]{,2}-[0-9]{2}$ ]]; then
+    if [[ $DATE =~ ^[0-9]{1,2}-[0-9]{1,2}-[0-9]{2}$ ]]; then
         # if year was provided as a two digit int, add current century
         pos=${#DATE}-2
         DATE="${DATE:0:pos}$(date +"%C")${DATE:pos}"
     fi
 
-    if [[ ! $DATE =~ ^[0-9]{,2}-[0-9]{,2}-[0-9]{4}$ ]]; then
+    if [[ ! $DATE =~ ^[0-9]{1,2}-[0-9]{1,2}-[0-9]{4}$ ]]; then
         # if year was not provided, add current year
         declare DATE_YEARED
-        [[ $DATE =~ ^[0-9]{,2}-[0-9]{,2} ]] && DATE_YEARED=$DATE-$(date +"%Y")
-        [[ $DATE =~ ^[0-9]{,2}-[0-9]{,2}- ]] && DATE_YEARED=$DATE$(date +"%Y")
+        [[ $DATE =~ ^[0-9]{1,2}-[0-9]{1,2} ]] && DATE_YEARED=$DATE-$(date +"%Y")
+        [[ $DATE =~ ^[0-9]{1,2}-[0-9]{1,2}- ]] && DATE_YEARED=$DATE$(date +"%Y")
         DATE=$DATE_YEARED
     fi
 
