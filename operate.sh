@@ -9,7 +9,7 @@ function usage {
     echo "USAGE:"
     echo "  $0 <mode> [HH:MM|HH:MM dd-mm-YYYY|HH:MM dd-mm-yy|HH:MM dd-mm-|HH:MM dd-mm]"
     echo "  if date is provided as dd-mm-yy, current century will be pasted in"
-    echo "  if date is provided as dd-mm or dd-mm-, current century year be pasted in"
+    echo "  if date is provided as dd-mm or dd-mm-, current year be pasted in"
     echo ""
     echo "MODES:"
     echo "  start - sets a new time period. will exit with non-zero code if previous session was not stopped"
