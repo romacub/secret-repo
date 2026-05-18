@@ -1,10 +1,10 @@
-little helper tool that was meant to be used as a 'clock' in a sense that it will mark the beggining and an end of the working session.
+little helper tool that was meant to be used as a 'clock' in a sense that it will mark the beginning and an end of the working session.
 
 as of now it only can parse time and date specified in a usage message:
 
 
 USAGE:
-  -zsh \<mode\> \[HH:MM|HH:MM dd-mm-YYYY|HH:MM dd-mm-yy|HH:MM dd-mm-|HH:MM dd-mm\]
+  ./operate.sh \<mode\> \[HH:MM|HH:MM dd-mm-YYYY|HH:MM dd-mm-yy|HH:MM dd-mm-|HH:MM dd-mm\]
   if date is provided as dd-mm-yy, current century will be pasted in
   if date is provided as dd-mm or dd-mm-, current century year be pasted in
 
